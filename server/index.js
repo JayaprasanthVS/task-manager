@@ -19,7 +19,6 @@ app.use(cors({
 }));
 
 // 2. Explicitly handle preflight intercept globally
-app.options('*', cors());
 
 // Other standard middleware
 app.use(express.json());
