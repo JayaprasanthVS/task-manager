@@ -11,8 +11,12 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 // Middleware - Open up CORS permissions for deployment
+// Middleware
 app.use(cors({
-    origin: '*', // Allows your deployed client site to communicate smoothly with this backend
+    origin: [
+        'http://localhost:5173',
+        'https://task-manager-dashboard-xp4s.onrender.com' // 👈 Allows your live frontend site through
+    ],
     credentials: true
 }));
 app.use(express.json());
