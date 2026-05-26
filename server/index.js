@@ -10,15 +10,18 @@ require('dotenv').config();
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Middleware - Open up CORS permissions for deployment
-// Middleware
+// 1. FIXED CORS CONFIGURATION: Added 'OPTIONS' and structured for cloud compatibility
 app.use(cors({
-    origin: [
-        'http://localhost:5173',
-        'https://task-manager-dashboard-xp4s.onrender.com' // 👈 Allows your live frontend site through
-    ],
+    origin: '*',
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'], // 🧠 Added OPTIONS to clear preflight blocks
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept'],
     credentials: true
 }));
+
+// 2. Explicitly handle preflight intercept globally
+app.options('*', cors());
+
+// Other standard middleware
 app.use(express.json());
 
 // MongoDB Cloud Connection
