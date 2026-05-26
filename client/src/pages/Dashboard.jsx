@@ -3,6 +3,9 @@ import { AuthContext } from '../context/AuthContext';
 import axios from 'axios';
 import { LogOut, CheckSquare, Plus, Trash2, Calendar, Clock } from 'lucide-react';
 
+// Dynamic API URL Setup: Reads from Render cloud environment variable, defaults to localhost for offline dev
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+
 const Dashboard = () => {
     const { user, logout, token } = useContext(AuthContext);
     const [tasks, setTasks] = useState([]);
@@ -15,7 +18,7 @@ const Dashboard = () => {
     useEffect(() => {
         const fetchTasks = async () => {
             try {
-                const response = await axios.get('http://localhost:5000/api/tasks');
+                const response = await axios.get(`${API_URL}/api/tasks`);
                 setTasks(response.data);
             } catch (err) {
                 console.error("Error fetching tasks:", err);
@@ -35,7 +38,7 @@ const Dashboard = () => {
         }
 
         try {
-            const response = await axios.post('http://localhost:5000/api/tasks', {
+            const response = await axios.post(`${API_URL}/api/tasks`, {
                 title,
                 description,
                 status
@@ -61,7 +64,7 @@ const Dashboard = () => {
         const nextStatus = statusOrder[currentStatus];
 
         try {
-            const response = await axios.put(`http://localhost:5000/api/tasks/${taskId}`, {
+            const response = await axios.put(`${API_URL}/api/tasks/${taskId}`, {
                 status: nextStatus
             });
 
@@ -78,7 +81,7 @@ const Dashboard = () => {
         if (!window.confirm("Are you sure you want to drop this objective?")) return;
 
         try {
-            await axios.delete(`http://localhost:5000/api/tasks/${taskId}`);
+            await axios.delete(`${API_URL}/api/tasks/${taskId}`);
             // Filter out the deleted task from screen instantly
             setTasks(tasks.filter(task => task._id !== taskId));
         } catch (err) {

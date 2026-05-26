@@ -4,6 +4,9 @@ import axios from 'axios';
 // Create the empty context container
 export const AuthContext = createContext();
 
+// Dynamic API URL Setup: Reads from Render cloud environment variable, defaults to localhost for offline dev
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+
 export const AuthProvider = ({ children }) => {
     // Check localStorage first so the user stays logged in even if they refresh the browser
     const [user, setUser] = useState(() => {
@@ -29,8 +32,8 @@ export const AuthProvider = ({ children }) => {
     // ==========================================
     const login = async (email, password) => {
         try {
-            // Adjust URL if you are using local mode or cloud mode backend
-            const response = await axios.post('http://localhost:5000/api/auth/login', { email, password });
+            // Replaced static localhost string with dynamic template literal path
+            const response = await axios.post(`${API_URL}/api/auth/login`, { email, password });
             
             setUser(response.data);
             setToken(response.data.token);
