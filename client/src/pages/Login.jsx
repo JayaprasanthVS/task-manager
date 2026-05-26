@@ -3,6 +3,9 @@ import { AuthContext } from '../context/AuthContext';
 import axios from 'axios';
 import { LogIn, UserPlus, Mail, Lock, User, AlertCircle } from 'lucide-react';
 
+// Dynamic API URL Setup: Reads from Render environment variables, falls back to localhost for development
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+
 const Login = () => {
     const { login } = useContext(AuthContext);
     
@@ -40,7 +43,8 @@ const Login = () => {
             // FLOW: HANDLE USER REGISTRATION
             // ==========================================
             try {
-                await axios.post('http://localhost:5000/api/auth/register', {
+                // FIXED: Replaced static local string with dynamic template literal path
+                await axios.post(`${API_URL}/api/auth/register`, {
                     name,
                     email,
                     password
@@ -157,7 +161,7 @@ const Login = () => {
                     <button 
                         type="submit"
                         disabled={loading}
-                        className="w-full bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2.5 rounded-xl shadow-lg transition-all active:scale-[0.99] disabled:opacity-50 text-sm mt-2"
+                        className="w-full bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2.5 rounded-xl shadow-lg transition-all active:scale-[0.99] disabled:opacity-50 text-sm mt-2 cursor-pointer"
                     >
                         {loading ? 'Processing...' : isRegistering ? 'Sign Up' : 'Sign In'}
                     </button>
